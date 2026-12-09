@@ -33,6 +33,15 @@ def main() -> None:
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(PLAN)
 
+    # Post-write self-check: read the file back and verify it is intact.
+    with open("/output/entry.txt", "rb") as f:
+        raw = f.read()
+    text = raw.decode("utf-8")
+    assert text == PLAN, "entry.txt does not match PLAN"
+    assert 1 <= len(text) <= 900, "entry.txt length out of range"
+    assert text.strip(), "entry.txt is only whitespace"
+    print(f"entry.txt: {len(text)} characters")
+
 
 if __name__ == "__main__":
     main()
